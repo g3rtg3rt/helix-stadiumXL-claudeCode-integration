@@ -663,6 +663,44 @@ difference rather than picking a winner. A drifted file is either stale, in
 which case keep the rebuild, or it holds something the builder does not write,
 in which case the **builder** is what needs fixing.
 
+## 25. A checker audits what it can see, and a frozen parameter is invisible
+
+`check-snaps.js` verifies that every factory OPTION can carry a per-snapshot
+value. It cannot verify a parameter that has no option, because there is no
+option to report — and every other check in this toolkit asks whether the value
+written is well formed, which a value nobody can change passes perfectly.
+
+So `Master` — the POWER AMP, not a volume — sat hard-coded at `v(1.0)` in
+seven amp factories. A wide-open power stage saturates on its own whatever the
+preamp is doing and whichever channel is selected, which is why a patch's clean
+snapshots broke up with the preamp at 2.2 out of 10. The same fault had been
+found and fixed once inside a single patch three weeks earlier and could not
+transfer, because there was nothing to pass.
+
+`tools/check-exposure.js` closes it: **every parameter a factory writes is
+either settable, or declared frozen with a reason.** Two design points earned
+the rest of their keep immediately:
+
+- **the reason is the deliverable.** A table of names with no reasons trains
+  everyone to rubber-stamp the next addition. The bar is one of three things —
+  it is not a user control; it is an enum whose index-to-meaning mapping is not
+  documented anywhere checkable; or it is a voicing decision deliberately the
+  same in every patch, and the reason says why. *"I did not need to change it"*
+  is not a reason. A declaration matching nothing is also a failure, so the
+  table cannot rot.
+- **the advisory is where the finds come from.** A declared-frozen value
+  sitting at the TOP or BOTTOM of what the device has ever been observed to use
+  for that model is reported for review. That is the bug's exact shape: not a
+  malformed value, but a voicing decision pinned at an extreme and never
+  revisited. It caught a second power amp (`MasterVol`) pinned at maximum on a
+  *clean* amp, a tape delay's `Headroom` pinned at its minimum so the tape
+  saturated as early as possible, and a wildcard declaration whose stated
+  reason described only one of its two matches — which is worse than no
+  declaration, because it reads as considered.
+
+If a patch misbehaves in a way its exposed options cannot explain, grep the
+factory for `v(` calls with no `o.` in them.
+
 ## 24. A verifier that takes a hand-written list does not verify the list
 
 `check-reproducible.js` held an array of the builders to run. A new builder was

@@ -22,6 +22,13 @@
  * RULE 1, capability: a factory option that sets a parameter must also accept
  * its "Snaps" sibling, so that parameter CAN be moved per snapshot.
  *
+ *   NOTE THE LIMIT, which cost a week to find: this audits the OPTIONS a
+ *   factory has, not the PARAMETERS it writes. A parameter hard-coded with
+ *   no option is invisible here, because there is no option to report as
+ *   unable to move. That is how `Master` -- the power amp -- sat pinned at
+ *   maximum in seven amp factories until a clean snapshot broke up on the
+ *   device. tools/check-exposure.js asks that question; run both.
+ *
  *   This is a check rather than a convention because the sweep that added
  *   snapshot support to the builders rewrote `v(o.x ?? d)` call sites -- and
  *   so was blind to every factory that took DESTRUCTURED arguments instead.

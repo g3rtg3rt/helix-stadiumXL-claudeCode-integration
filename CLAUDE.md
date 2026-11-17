@@ -90,6 +90,8 @@ node tools/validate-presets.js corpus out    # schema conformance
 node tools/check-structure.js corpus out     # structural conventions
 node tools/check-ranges.js corpus out        # value sanity, switch/enum bugs
 node tools/check-snaps.js out                # can every parameter move per snapshot,
+node tools/check-exposure.js                # ...and can it be SET at all? a frozen
+                                            # parameter is invisible to check-snaps
                                              #   and is its snapshot array typed like
                                              #   its value? see GOTCHAS 21a
 node tools/check-reproducible.js             # is the shipped .hsp still what the
