@@ -726,6 +726,35 @@ weeks-old snapshot — which overwrote 19 generated files with stale output. Any
 glob that feeds an `execFileSync` needs the same conflict-copy filter the file
 walkers already have.
 
+## 26. A key that is coarser than the data silently merges two things
+
+Same family as 24 and 25, one level down: not a missing check but a lookup
+keyed on the wrong grain.
+
+Two reporting bugs appeared on the same preset the moment a flow held two
+independent subpaths — a guitar chain on Path 2A and a vocal chain on Path 2B:
+
+- An inputs map keyed by **flow** labelled the guitar's post-effects chain with
+  the mic jack found one subpath below it.
+- A block-name disambiguator that appended `(Path <flow>)` produced *two*
+  headings reading `Parametric EQ (Path 2)`, and rendered the guitar's note
+  under the vocal's block as well.
+
+Both ran clean for months, because until then every preset had at most one
+input per flow and no repeated display name within one. The data was always
+per-subpath; the key was per-flow, and a coarse key does not error — it picks
+one and throws the other away.
+
+Two things that help:
+
+- **Key on the grain the file uses.** `path` exists on every block; use it.
+- **Escalate a disambiguator only as far as needed** — bare name, then path
+  number, then subpath letter. Always printing the finest form churns every
+  existing key; never printing it merges two blocks into one.
+
+See [FORMAT.md](FORMAT.md#an-input-or-output-belongs-to-a-subpath-not-to-a-flow)
+for what the file actually holds.
+
 ## 23. Windows-specific, if you are working there
 
 - **Clone with LF.** Git for Windows sets `core.autocrlf=true` in its *system*

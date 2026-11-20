@@ -77,6 +77,40 @@ two grids — they are two processors. A preset with everything on `flow[0]` use
 half the device. Routing is what joins them: a Path 1 output block set to
 `Path 2A` makes one long serial chain.
 
+### An input or output belongs to a SUBPATH, not to a flow
+
+A flow can hold two inputs and two outputs — one pair per subpath. The manual
+calls these "two independent parallel Paths" and says what they can be set to:
+
+> you can drag both the Split and Merge blocks of an existing split Path down
+> to Path B to create two independent parallel Paths … This allows you to
+> optionally set each Input block to a different source (Instrument, Mic,
+> Return, etc.) and to individual Output block destinations.
+
+Such a subpath has no split and no join. It has its own `type: "input"` block at
+position 0 and its own `type: "output"` block at position 13, and their
+`endpoint` fields name **each other** rather than `b00`/`b13`:
+
+```json
+"b14": { "path": 1, "position": 0,  "type": "input",  "endpoint": "b27", … },
+"b27": { "path": 1, "position": 13, "type": "output", "endpoint": "b14", … }
+```
+
+Two consequences worth stating, because both have produced wrong output here:
+
+- **Reading one input per flow is wrong.** A tool that takes the first jack it
+  finds in a flow will label the *other* subpath with it. That is how a build
+  sheet came to say a guitar's post-effects chain listened to "Mic in": that
+  chain's own input block is `P35_InputNone` — it is fed by another path's
+  output block — and the mic input one subpath below was written over both.
+- **A display name can repeat inside one flow**, so a per-flow disambiguator is
+  not enough either: two Parametric EQs on Paths 2A and 2B are both "Path 2".
+
+This is also the cheapest way to add a second *source* to a preset whose paths
+are already spoken for. Four independent chains are available (1A, 1B, 2A, 2B),
+and the manual's own worked example is a guitar on 1A, a bass on 1B and a vocal
+mic on Path 2.
+
 ### Hard limits the device enforces
 
 From Dynamic DSP. These are counts, not DSP estimates, so they can be checked
