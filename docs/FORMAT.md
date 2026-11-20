@@ -191,6 +191,41 @@ Values are numbers, booleans or small integers depending on the model. **The
 parameter set is per model and the names are not consistent between models** —
 see `docs/GOTCHAS.md`, which exists mostly for this.
 
+### The file does not store units
+
+`0.25` could be a quarter-turn of a knob, 250 ms or a quarter of a dB. Nothing
+in the file says which, so anything that shows a value to a person has to infer
+it — and the inference is only as good as its evidence. Measured across a
+113-preset corpus:
+
+| Parameter | What the number is | Measured range |
+|---|---|---|
+| Delay `Time`, `Left/Right Time`, `TimeA/B`, `Step Time` | **seconds** (the device shows ms) | 0.035 … 1.2 over 35 models, every one a delay |
+| Pitch `Time1`, `Time2` | **seconds** — the pitch block's own delay | 0 … 0.008, i.e. up to 8 ms |
+| Reverb `PreDelay`/`Predelay` | **seconds** | 0 … 0.1 |
+| Reverb `Decay` | **either**, see below | 0.09 … 0.78 *or* 0.9 … 13.2 |
+| Cab `Distance` | **inches** | 1 … 9 over 29 models, every one a cab |
+| Cab `Angle` | **degrees** off axis | 0 or 45 |
+| `HighCut`, `LowCut`, `*Freq`, `Damping`, `Hi/Low Pass` | **Hz** | 10 … 20100 |
+| `*Slope` | an **index**, not a frequency | 0 … 3 = the filter order |
+| `Level`, `Gain`, `Threshold`, `Headroom`, and the output block's `gain` | **dB** | −120 … +17.3, where −120 is the mute floor |
+| A graphic EQ's band, named `31p25Hz`, `1kHz`, `6_6 KHz`, `240 Hz` … | **dB** of cut or boost | −10.3 … +5.8 |
+| `BitDepth` | **bits** | 3 … 8 |
+| Most everything else | a **0–1 knob**, shown 0–10 on the device | 0 … 1 |
+
+Two traps worth stating separately, because both are invisible:
+
+- **The same name is two different quantities.** `Decay` on the legacy `HD2_`
+  reverbs is a 0–1 knob (Hall 0.15…0.73, Plate 0.33…0.70); on the newer `VIC_`
+  dynamic reverbs it is **seconds** (Rotating 1.4…9, Shimmer 13.2). Only the
+  observed range separates them, and the same split hits `Gain` (a pedal's is a
+  knob, an amp's is dB) and `Predelay` (a reverb's is seconds; the choruses hold
+  0.25…0.45 under that name, which is not 450 ms of anything).
+- **A name is weak witness.** `BitDepth` is not a Depth, `HighCutSlope` is not
+  a HighCut, and the Ampeg SVT's `1MidFreq` (1…2) is a *switch position*, not
+  2 Hz. Gate every name rule on the range the corpus measures for it — see
+  [GOTCHAS #27](GOTCHAS.md#27-a-unit-is-inferred-and-a-wrong-one-fails-silently).
+
 ## Snapshots
 
 Eight slots, always. `preset.snapshots` holds the metadata:

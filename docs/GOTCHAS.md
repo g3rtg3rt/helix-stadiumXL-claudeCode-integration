@@ -755,6 +755,45 @@ Two things that help:
 See [FORMAT.md](FORMAT.md#an-input-or-output-belongs-to-a-subpath-not-to-a-flow)
 for what the file actually holds.
 
+## 27. A unit is inferred, and a wrong one fails silently
+
+The file stores bare numbers
+([FORMAT.md](FORMAT.md#the-file-does-not-store-units)), so a tool that shows a
+value to a person has to decide what it is. Get that wrong and nothing
+complains: the number appears with a plausible suffix beside it and reads as
+finished work. Four that ran for months in a generator of mine, found by eye
+and not by any check:
+
+| Printed | Actually |
+|---|---|
+| `BitDepth` **400 %** | 4 bits — the percentage rule matched the "Depth" in the name |
+| `HighCutSlope` **3 Hz** | the filter order — the frequency rule matched the "HighCut" |
+| delay `Time` **0.25** | 250 ms, left unlabelled because nothing had measured it |
+| `80 Hz` **60.0** | +6 dB on a graphic EQ band, read as a knob at 60 |
+
+The pattern is the same every time: **a parameter NAME is a weak witness and a
+measured RANGE is a strong one.** So:
+
+- **Infer from the range first.** Anything that never leaves 0 … 1.5 across the
+  corpus is a knob, whatever it is called. That one rule settles most of a
+  catalogue — and it is what keeps `Decay` right on both the legacy reverbs
+  (a knob) and the dynamic ones (seconds).
+- **Gate every name rule on the measurement that justifies it**, in the code,
+  not in a comment: `name matches && corpus max ≤ 1.5` for a percentage,
+  `&& !(all integers && max ≤ 8)` for a frequency. The gate is what tells
+  `Depth` from `BitDepth` without a hand-written list of exceptions.
+- **Check the family, not just the range.** "Every `Time` in the corpus is on a
+  delay" is the claim the ms label rests on. A firmware update that puts `Time`
+  on something else does not make the label wrong *yet* — it makes it
+  unjustified, and that is worth being told.
+- **An exact-name list leaks.** Mine was `^(Level|Gain|Threshold|…)$`, which
+  missed `HighShelfGain`, `Dry Level`, `EQLevel`, `OpenThreshold` and the
+  output block's lower-case `gain` — the single number that sets how loud a
+  patch is. A suffix rule plus the range gate caught all ten.
+- **Write the checker, not the resolve.** Each case above was decided by one
+  measurement; a checker that re-measures all of them on every run is the only
+  thing that stops the next tidy-up quietly undoing one.
+
 ## 23. Windows-specific, if you are working there
 
 - **Clone with LF.** Git for Windows sets `core.autocrlf=true` in its *system*
