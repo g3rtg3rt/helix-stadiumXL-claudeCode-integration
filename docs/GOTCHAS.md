@@ -135,13 +135,26 @@ The trap is the type. Across one corpus:
 
 | Type | Models |
 |---|---|
-| `number` | AmpegSVT, BritMegaBass, BritPlexi, EssexTB30CC, Matchstick30, USDoubleBlack, USDripBass, USLuxeBlack |
+| `number` | AmpegSVT, BritMegaBass, BritPlexi, EssexTB30CC, Matchstick30, USDoubleBlack, USDripBass, USLuxeBlack, USSuperBlack |
 | `boolean` | MandarinRockerMk3, Solid100 |
 
-Two-channel amps are written `true`/`false`; multi-channel amps are written
-`0`, `1`, `2`… Writing `Channel: 0` on a boolean-typed amp is the wrong JSON
-type, and the float-vs-int learning in `lib/device-json.js` will not save you —
-it distinguishes float from integer, not number from boolean.
+Writing `Channel: 0` on a boolean-typed amp is the wrong JSON type, and the
+float-vs-int learning in `lib/device-json.js` will not save you — it
+distinguishes float from integer, not number from boolean.
+
+**The channel COUNT does not predict the type, and this doc used to say it
+did** ("two-channel amps are written `true`/`false`"). Checked against the
+vendor model list, the table above already contradicted it: the Twin Reverb,
+Deluxe Reverb and Super Reverb models are each *Normal & Vibrato* — two
+channels — and all three are written as numbers, as is the AC-30CC (*Normal and
+Top Boost*). Meanwhile the SLO-100 (*Normal & Overdrive*) is a boolean. So
+among two-channel amps the type goes both ways and the count tells you nothing;
+only the reverse holds, trivially, because a boolean cannot express three
+states: **three or more channels is always a number.**
+
+`Bright` has the same split, measured the same way — `true`/`false` on some
+models, `0`/`1` on others. Read both per model and never carry either over
+from a sibling amp, however closely related.
 
 `tools/check-rules.js` reports the observed type per model and flags a
 mismatch. Check it before setting `Channel` on an amp you have not used before.

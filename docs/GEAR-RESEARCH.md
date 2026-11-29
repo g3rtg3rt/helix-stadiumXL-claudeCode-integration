@@ -111,6 +111,37 @@ Three things force deviation every time:
    EQ you cannot reproduce in a preset. A faithful single-amp copy can sound
    thinner than the record and read as wrong.
 
+## Research also takes blocks AWAY, and that is harder to accept
+
+The worked examples above all *correct* a model. The more uncomfortable result
+is the one that removes something.
+
+Steppenwolf's "Born to Be Wild" is the clean case. The player says, in his own
+interviews, that it is a Fender Esquire into a Fender Concert with everything
+on ten, and that the engineers asked him to turn it down because it was too
+distorted. No pedal. So the faithful patch is one amp and nothing in front of
+it — and because that amp has **no master volume**, the distortion is the whole
+amp clipping, which means the modelled power-amp parameter stays wide open and
+the amp's own volume knob does the pushing. Winding the preamp up with the
+master backed off is a different decade's distortion.
+
+Two things to take from it:
+
+- **An empty block position can be the finding.** Leave it empty and say so in
+  the builder, or the next person "fixes" the patch by adding the drive pedal
+  the record does not have. A comment in the gap is the cheapest possible
+  defence.
+- **Tone-guide pages are not sources, and they will contradict the player.**
+  For this song they recommend a Gibson SG into a Marshall. They are modern
+  how-to-get-close articles, and an interview outranks them — which is only
+  obvious once you have checked both.
+
+The flip side: when the player's own words name the substitute, take it. Monarch
+describes his Concert as "a Super Reverb without the reverb" with four ten-inch
+speakers. There is no Concert model in the device, and that sentence is what
+makes the Super Reverb model the right stand-in rather than a guess — same
+circuit family, same speaker complement, named by the person who played it.
+
 ## Step 5 — put the sources in the builder
 
 The builder is where the reasoning has to live, because it is the only file that
