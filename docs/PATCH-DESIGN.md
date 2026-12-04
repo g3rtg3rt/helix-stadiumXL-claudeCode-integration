@@ -229,6 +229,40 @@ patch scores like that and is being played with a humbucker, it was probably
 voiced for a different guitar. (The test does not apply to amps with no Mid
 control — several two-band models exist.)
 
+### Every correction above is RELATIVE, so check what the reference actually was
+
+The four consequences are stated against a single-coil reference because that is
+the usual case, not because it is the only one. **Check the reference pickup
+before applying them,** especially for a song patch: the guitar on the record is
+a fact you can look up, and it is sometimes a humbucker already.
+
+Dave Murray's trademark is a Stratocaster with a *hot bridge humbucker* — so for
+an Iron Maiden patch the corrections largely cancel: Drive takes no reduction,
+Treble and Presence take no lift, and the correction EQ shrinks to the low mids
+plus the 2.6 kHz dip (which is about the player's own pickup and PA, not about
+the record). Applying the full table there would have produced a thin,
+over-bright patch by *correcting for a difference that was not there*.
+
+What survives even then is the **body**: a Les Paul is thicker and darker than a
+Strat carrying the same pickup, so the low-mid trim stays. Pickup and body are
+two separate corrections, and only one of them cancels.
+
+### A no-clean-channel amp cleans up at the INPUT, not the gain knob
+
+Worth knowing before building a clean snapshot on a cranked-amp model. Several
+Marshall-style models carry a `Jack` parameter — the amp's low- and
+high-sensitivity inputs — and the low input, with the power-amp control **wide
+open** and the preamp barely moved, is a genuinely clean sound rather than a
+throttled dirty one. Winding `Drive` down instead gives a thin, lifeless clean,
+because on these amps the preamp is where the character is and the power amp is
+where the headroom is.
+
+Line 6's own factory presets do it the first way; one of them (`Abe Linkin`) has
+a "Cleanish" snapshot on a JCM800 2203 that moves `Jack`, `Master`, `Presence`
+and the amp's level, and leaves `Drive` almost alone. If your corpus has a
+factory preset on the model you are building, look at how it switches: that is
+free, device-made evidence about an amp you may never have played.
+
 ## Staccato playing and ambience
 
 For short, muted, syncopated playing the silences carry the groove, so nothing

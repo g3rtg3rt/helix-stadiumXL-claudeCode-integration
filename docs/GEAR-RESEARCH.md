@@ -142,6 +142,50 @@ speakers. There is no Concert model in the device, and that sentence is what
 makes the Super Reverb model the right stand-in rather than a guess — same
 circuit family, same speaker complement, named by the person who played it.
 
+## When nothing is documented: the device is the anchor
+
+Sometimes the research simply fails. For Iron Maiden's *Fear of the Dark* (1992)
+there is no interview from the period, no studio-gear feature, and the gear
+sites that discuss it **contradict each other** — one says the album used
+JCM900s, another a JCM800 2203, neither citing anything. That is a common
+outcome, and "pick the one that sounds right" is how the Mark IV mistake at the
+top of this page happened.
+
+Two things to do instead.
+
+**Let the device break a tie between unsourced claims — and label it as what it
+is.** There is no JCM900 model at all, so one of the two candidates cannot be
+built without inventing a parameter set; the 2203 exists and is the
+better-attested claim. That is a *practical* tiebreak, not evidence, and the
+builder has to say so, or six months later it reads as a researched fact.
+
+**Mine the factory presets for the model you land on.** A factory preset is
+device-written evidence about how its own amp behaves, and it is free:
+
+```bash
+node tools/mine-catalogue.js        # which presets carry which models
+```
+
+For that patch it answered the hardest question in the build. A JCM800 2203 has
+no clean channel, and the song opens with a clean arpeggio. Line 6's own
+`Abe Linkin` preset uses that exact model with a "Cleanish" snapshot, and the
+mechanism is not the obvious one: the **low-sensitivity input**, the power amp
+**wide open**, the preamp barely moved, and makeup level afterwards. Copying
+that beats inventing a clean, and it is checkable — a claim can read the factory
+file at verify time and compare, so "these values are theirs, not mine" stays
+true rather than becoming a comment nobody rechecks.
+
+The same preset turned out to hold the only instance of the period-correct
+cabinet too, which settled the mic and its placement. **Check whether the amp
+and cab you chose already appear together somewhere in the corpus** before
+placing a mic by taste.
+
+One warning from that build: the project's own defaults are not the corpus. A
+comment there claimed the cab placement departed from "the corpus values" when
+it was actually departing from this repo's `CAB_DEFAULTS` table — the real
+device values were different, and the range checker caught it. Compare against
+the export, not against your own table.
+
 ## Step 5 — put the sources in the builder
 
 The builder is where the reasoning has to live, because it is the only file that
